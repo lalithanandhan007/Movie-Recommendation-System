@@ -3,7 +3,7 @@
     "id": 1,
     "title": "Avengers: Endgame",
     "genre": "Action",
-    "rating": 9.2,
+    "rating": 9.8,
     "poster": "https://lalith-movie-recommendation.s3.ap-south-1.amazonaws.com/avengers.jpg"
   },
   {
@@ -15,10 +15,10 @@
   },
   {
     "id": 3,
-    "title": "The Dark Knight",
+    "title": "Moon Knight",
     "genre": "Action",
-    "rating": 9.8,
-    "poster": "https://lalith-movie-recommendation.s3.ap-south-1.amazonaws.com/darkknight.jpg"
+    "rating": 9.2,
+    "poster": "https://lalith-movie-recommendation.s3.ap-south-1.amazonaws.com/moonknight.jpg"
   },
   {
     "id": 4,
