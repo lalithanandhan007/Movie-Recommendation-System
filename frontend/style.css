@@ -86,3 +86,25 @@ button:hover{
     border-radius:10px;
     margin-bottom:15px;
 }
+
+.details {
+    background: #1f1f1f;
+    padding: 30px;
+    margin: 30px;
+    border-radius: 10px;
+}
+
+.details img {
+    width: 180px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.recommendations {
+    width: 90%;
+    margin: 20px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
