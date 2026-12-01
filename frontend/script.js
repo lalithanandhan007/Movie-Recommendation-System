@@ -60,41 +60,43 @@ async function showMovieDetails(id) {
         );
 
         let output = `
-            <button class="back-button" onclick="loadMovies()">
-                ← Back to Movies
-            </button>
+            <div class="details-page">
 
-            <div class="details-card">
-                <img src="${movie.poster}" alt="${movie.title}">
-                <h3>${movie.title}</h3>
-                <p><strong>Genre:</strong> ${movie.genre}</p>
-                <p>⭐ <strong>Rating:</strong> ${movie.rating}</p>
-            </div>
+                <button onclick="loadMovies()">← Back to Movies</button>
 
-            <h2 class="recommendations-title">Recommended Movies</h2>
+                <div class="details">
+                    <img src="${movie.poster}" alt="${movie.title}">
+                    <h3>${movie.title}</h3>
+                    <p>Genre: ${movie.genre}</p>
+                    <p>⭐ Rating: ${movie.rating}</p>
+                </div>
 
-            <div class="recommendations-list">
+                <h2 class="recommendation-title">Recommended Movies</h2>
+
+                <div class="recommendations">
         `;
 
         filteredRecommendations.forEach(item => {
             output += `
-                <div class="recommendation-card"
+                <div class="recommended-card"
                      onclick="showMovieDetails(${item.id})">
 
                     <img src="${item.poster}" alt="${item.title}">
-
                     <h3>${item.title}</h3>
-
-                    <p>⭐ <strong>Rating:</strong> ${item.rating}</p>
+                    <p>⭐ ${item.rating}</p>
 
                 </div>
             `;
         });
 
-        output += `</div>`;
+        output += `
+                </div>
+            </div>
+        `;
 
-        document.getElementById("movies").className = "details-page";
-        document.getElementById("movies").innerHTML = output;
+        const moviesContainer = document.getElementById("movies");
+        moviesContainer.className = "details-mode";
+        moviesContainer.innerHTML = output;
 
     } catch (error) {
         console.error("Error displaying movie:", error);
