@@ -16,15 +16,16 @@ function displayMovies(movies) {
 
     movies.forEach(movie => {
         output += `
-        <div class="card" onclick="showMovieDetails(${movie.id})">
-            <img src="${movie.poster}" alt="${movie.title}">
-            <h3>${movie.title}</h3>
-            <p><strong>Genre:</strong> ${movie.genre}</p>
-            <p><strong>⭐ Rating:</strong> ${movie.rating}</p>
-        </div>
+            <div class="card" onclick="showMovieDetails(${movie.id})">
+                <img src="${movie.poster}" alt="${movie.title}">
+                <h3>${movie.title}</h3>
+                <p><strong>Genre:</strong> ${movie.genre}</p>
+                <p><strong>⭐ Rating:</strong> ${movie.rating}</p>
+            </div>
         `;
     });
 
+    document.getElementById("movies").className = "";
     document.getElementById("movies").innerHTML = output;
 }
 
@@ -39,7 +40,7 @@ document.getElementById("search").addEventListener("input", function () {
     displayMovies(filteredMovies);
 });
 
-// Display selected movie and recommendations
+// Display movie details
 async function showMovieDetails(id) {
     try {
         const response = await fetch(
@@ -59,29 +60,40 @@ async function showMovieDetails(id) {
         );
 
         let output = `
-            <button onclick="loadMovies()">← Back to Movies</button>
+            <button class="back-button" onclick="loadMovies()">
+                ← Back to Movies
+            </button>
 
-            <div class="card">
+            <div class="details-card">
                 <img src="${movie.poster}" alt="${movie.title}">
                 <h3>${movie.title}</h3>
-                <p>Genre: ${movie.genre}</p>
-                <p>⭐ Rating: ${movie.rating}</p>
+                <p><strong>Genre:</strong> ${movie.genre}</p>
+                <p>⭐ <strong>Rating:</strong> ${movie.rating}</p>
             </div>
 
-            <h2>Recommended Movies</h2>
+            <h2 class="recommendations-title">Recommended Movies</h2>
+
+            <div class="recommendations-list">
         `;
 
         filteredRecommendations.forEach(item => {
             output += `
-                <div class="card"
+                <div class="recommendation-card"
                      onclick="showMovieDetails(${item.id})">
+
                     <img src="${item.poster}" alt="${item.title}">
+
                     <h3>${item.title}</h3>
-                    <p>⭐ Rating: ${item.rating}</p>
+
+                    <p>⭐ <strong>Rating:</strong> ${item.rating}</p>
+
                 </div>
             `;
         });
 
+        output += `</div>`;
+
+        document.getElementById("movies").className = "details-page";
         document.getElementById("movies").innerHTML = output;
 
     } catch (error) {

@@ -1,110 +1,171 @@
-body{
-    margin:0;
-    font-family:Arial, sans-serif;
-    background:#121212;
-    color:white;
-    text-align:center;
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #121212;
+    color: white;
+    text-align: center;
 }
 
-h1{
-    margin-top:30px;
+h1 {
+    margin-top: 30px;
 }
 
-input{
-    padding:10px;
-    width:250px;
-    border-radius:5px;
-    border:none;
+.subtitle {
+    color: #bdbdbd;
+    font-size: 18px;
+    margin-bottom: 30px;
 }
 
-button{
-    padding:10px 20px;
-    margin-left:10px;
-    background:#ff9800;
-    color:white;
-    border:none;
-    border-radius:5px;
-    cursor:pointer;
+input {
+    padding: 10px;
+    width: 250px;
+    border-radius: 5px;
+    border: none;
 }
 
-button:hover{
-    background:#ff5722;
+input:focus {
+    outline: none;
+    box-shadow: 0 0 10px #ff9800;
 }
 
-#movies{
-    width:90%;
-    margin:30px auto;
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:20px;
+button {
+    padding: 10px 20px;
+    margin-left: 10px;
+    background: #ff9800;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
 }
 
-.card{
-    background:#1f1f1f;
-    padding:20px;
-    border-radius:10px;
-    box-shadow:0 0 10px rgba(255,255,255,0.1);
-    transition:0.3s;
+button:hover {
+    background: #ff5722;
+    transform: scale(1.05);
 }
 
-.card:hover{
-    transform:scale(1.05);
-}
+/* Movie listing */
 
-.card h3{
-    color:#ff9800;
-}
-
-.subtitle{
-    color:#bdbdbd;
-    font-size:18px;
-    margin-bottom:30px;
-}
-
-input:focus{
-    outline:none;
-    box-shadow:0 0 10px #ff9800;
-}
-
-button{
-    transition:0.3s;
-    font-weight:bold;
-}
-
-button:hover{
-    transform:scale(1.05);
-}
-
-.card{
-    cursor:pointer;
-}
-
-.card img{
-    width:100%;
-    height:250px;
-    object-fit:cover;
-    border-radius:10px;
-    margin-bottom:15px;
-}
-
-.details {
-    background: #1f1f1f;
-    padding: 30px;
-    margin: 30px;
-    border-radius: 10px;
-}
-
-.details img {
-    width: 180px;
-    height: 250px;
-    object-fit: cover;
-    border-radius: 10px;
-}
-
-.recommendations {
+#movies {
     width: 90%;
-    margin: 20px auto;
+    margin: 30px auto;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 20px;
+}
+
+.card {
+    background: #1f1f1f;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(255,255,255,0.1);
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: scale(1.03);
+}
+
+.card h3 {
+    color: #ff9800;
+}
+
+.card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+/* Movie details page */
+
+.details-page {
+    width: 95%;
+    margin: 20px auto;
+    display: block;
+}
+
+/* Back button */
+
+.back-button {
+    margin: 0 auto 10px;
+}
+
+/* Selected movie */
+
+.details-card {
+    background: #1f1f1f;
+    width: 100%;
+    padding: 20px 0;
+    margin: 0 auto;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(255,255,255,0.1);
+}
+
+.details-card img {
+    width: 115px;
+    height: 132px;
+    object-fit: cover;
+    border-radius: 7px;
+}
+
+.details-card h3 {
+    color: #ff9800;
+    margin: 12px 0 5px;
+}
+
+.details-card p {
+    font-size: 13px;
+    margin: 7px;
+}
+
+/* Recommendations heading */
+
+.recommendations-title {
+    color: #ff9800;
+    font-size: 18px;
+    margin: 15px 0;
+}
+
+/* Recommendations layout */
+
+.recommendations-list {
+    width: 90%;
+    margin: 0 auto 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.recommendation-card {
+    background: #1f1f1f;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(255,255,255,0.1);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.recommendation-card:hover {
+    transform: scale(1.02);
+}
+
+.recommendation-card img {
+    width: 115px;
+    height: 132px;
+    object-fit: cover;
+    border-radius: 7px;
+}
+
+.recommendation-card h3 {
+    color: #ff9800;
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+.recommendation-card p {
+    font-size: 13px;
 }
